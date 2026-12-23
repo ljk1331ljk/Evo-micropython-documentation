@@ -1,7 +1,7 @@
-V4.0 motor controller firmware
-==============================
+EvoX1EV2 motor controller firmware
+==================================
 
-The EvolutionX1E V4.0 drives its motors from a second chip, an RP2354B, which has
+The EvoX1EV2 drives its motors from a second chip, an RP2354B, which has
 its own firmware. Flashing MicroPython does not change it. Motors need version
 1.3 or newer. Check it and update it from MicroPython:
 

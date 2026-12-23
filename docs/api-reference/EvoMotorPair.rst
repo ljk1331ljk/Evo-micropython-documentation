@@ -28,12 +28,12 @@ Check your own motor ports and directions with a short test first.
 
 .. py:method:: EvoMotorPair.set_robot(wheel_diameter, axle_track, trim=0)
 
-   Set the robot size. ``trim`` is V4.0 only: raise it if the robot drifts
+   Set the robot size. ``trim`` is EvoX1EV2 only: raise it if the robot drifts
    right going forward.
 
 .. py:method:: EvoMotorPair.settings(straight_speed=None, straight_acceleration=None, turn_rate=None, turn_acceleration=None)
 
-   **EvolutionX1E V4.0.** Speeds in mm/s and deg/s. Without turn values, turns
+   **EvoX1EV2.** Speeds in mm/s and deg/s. Without turn values, turns
    follow at 60 % of the wheel speed. With no arguments it returns the current
    values.
 
@@ -76,7 +76,7 @@ Check your own motor ports and directions with a short test first.
 
    Turn the motors by ``degrees``, the average of the two, at speeds in deg/s.
    The signs of the speeds give the directions. A stalled wheel raises an error
-   on the V4.0.
+   on the EvoX1EV2.
 
 .. py:method:: EvoMotorPair.moveTime(left_speed, right_speed, time_ms, slowdown_ms=200, stopBehavior=Stop.BRAKE)
 
@@ -89,7 +89,7 @@ These two do not need the wheel diameter or axle track.
                EvoMotorPair.brake()
                EvoMotorPair.hold()
 
-``wait=False`` works on the V4.0 only.
+``wait=False`` works on the EvoX1EV2 only.
 
 .. rubric:: Measuring
 

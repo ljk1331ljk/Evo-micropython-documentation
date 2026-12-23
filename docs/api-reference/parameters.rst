@@ -5,7 +5,7 @@ Parameters and Tools
 
    ``M1`` to ``M6`` (also ``A`` to ``F``) for motors, ``S1`` to ``S4`` for
    sensor pins, ``I2C1`` to ``I2C8`` for I2C ports and ``SERVO1`` to
-   ``SERVO4`` for servos. ``M5`` and ``M6`` exist on the EvolutionX1E V4.0 only.
+   ``SERVO4`` for servos. ``M5`` and ``M6`` exist on the EvoX1EV2 only.
 
 .. py:class:: evo.Direction
 

@@ -6,11 +6,11 @@ MicroPython ``EvoMotor``
    One DC motor. Angles are in degrees and speeds in deg/s.
 
    ``port`` is ``Port.M1`` to ``Port.M4``, or up to ``Port.M6`` on the
-   EvolutionX1E V4.0. ``positive_direction`` chooses which way is positive.
+   EvoX1EV2. ``positive_direction`` chooses which way is positive.
    ``gears`` is the gear ratio (motor turns per output turn) or a Pybricks-style
    gear train such as ``[12, 36]``. ``type`` is a motor type constant. The
-   default is ``EVOMotor300`` on the V4.0 and ``GENERICWITHENCODER`` on the
-   EVOX1P and EVOX1E. ``profile`` is available on the V4.0 only, see
+   default is ``EVOMotor300`` on the EvoX1EV2 and ``GENERICWITHENCODER`` on the
+   EVOX1P and EVOX1E. ``profile`` is available on the EvoX1EV2 only, see
    :py:meth:`EvoMotor.set_profile`.
 
    The older form ``EvoMotor(port, type, flip)`` still works.
@@ -104,13 +104,13 @@ carries on while the program does other things.
 
 .. py:method:: EvoMotor.limits(speed=None, acceleration=None)
 
-   Set the top speed and, on the V4.0, the acceleration in deg/s². The
+   Set the top speed and, on the EvoX1EV2, the acceleration in deg/s². The
    acceleration is one number or ``(acceleration, deceleration)``. With no
    arguments it returns ``(speed, acceleration)``.
 
 .. py:method:: EvoMotor.set_profile(offset, per_rpm, per_accel)
 
-   V4.0 only. Describe a motor type that the firmware has no profile for:
+   EvoX1EV2 only. Describe a motor type that the firmware has no profile for:
    ``power = offset + per_rpm * rpm + per_accel * rpm/s``. ``EVOMotor300`` and
    ``EVOMotor200`` have built-in profiles.
 
@@ -122,7 +122,7 @@ carries on while the program does other things.
 EVOX1P and EVOX1E every other method of the native motor, such as
 ``setSpeedPID()``, is passed through as well.
 
-.. rubric:: EvolutionX1E V4.0 notes
+.. rubric:: EvoX1EV2 notes
 
 * The motors need RP2354B firmware 1.3 or newer.
 * Motors keep running when a program ends without stopping them. A soft reset
