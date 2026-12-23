@@ -111,8 +111,8 @@ carries on while the program does other things.
 .. py:method:: EvoMotor.set_profile(offset, per_rpm, per_accel)
 
    V4.0 only. Describe a motor type that the firmware has no profile for:
-   ``power = offset + per_rpm * rpm + per_accel * rpm/s``. ``EVOMotor300`` has a
-   built-in profile.
+   ``power = offset + per_rpm * rpm + per_accel * rpm/s``. ``EVOMotor300`` and
+   ``EVOMotor200`` have built-in profiles.
 
 .. rubric:: Older names
 
