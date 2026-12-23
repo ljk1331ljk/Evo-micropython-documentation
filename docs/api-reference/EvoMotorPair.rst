@@ -62,8 +62,12 @@ Check your own motor ports and directions with a short test first.
 
    Keep driving until the next command, in mm/s and deg/s.
 
-.. py:method:: EvoMotorPair.move(left_power, right_power)
-               EvoMotorPair.movePower(left_power, right_power)
+.. py:method:: EvoMotorPair.move(left_speed, right_speed)
+               EvoMotorPair.moveSpeed(left_speed, right_speed)
+
+   Run each motor at a speed in deg/s until the next command.
+
+.. py:method:: EvoMotorPair.movePower(left_power, right_power)
 
    Power mode, -4095 to 4095 for each motor.
 
