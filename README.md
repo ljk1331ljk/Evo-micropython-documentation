@@ -1,7 +1,8 @@
 # Evo MicroPython Documentation
 
 Sphinx documentation for the Evo MicroPython firmware APIs used by the
-EVOX1P and EVOX1E ESP32-S3 boards.
+EVOX1P, EVOX1E and EvolutionX1E V4.0 (`EVOX1EV2`)
+ESP32-S3 boards.
 
 ## Build locally
 
