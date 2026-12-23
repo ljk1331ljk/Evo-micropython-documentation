@@ -84,6 +84,9 @@ Check your own motor ports and directions with a short test first.
 
 These two do not need the wheel diameter or axle track.
 
+On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
+``setStopBehaviour(then)`` and ``resetAngle()`` also work without them.
+
 .. py:method:: EvoMotorPair.stop()
                EvoMotorPair.coast()
                EvoMotorPair.brake()

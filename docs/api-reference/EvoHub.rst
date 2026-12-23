@@ -21,7 +21,8 @@ MicroPython ``EvoHub``
                EvoHub.light.off(number=None)
 
    The RGB lights. Without ``number`` all of them change. The EvoX1EV2 has four,
-   numbered 1 to 4 along the chain.
+   numbered 1 to 4 along the chain: with the silkscreen upright, bottom left, top
+   left, top right and bottom right.
 
 .. py:method:: EvoHub.light.blink(color, durations)
                EvoHub.light.animate(colors, interval)
@@ -44,8 +45,12 @@ MicroPython ``EvoHub``
 .. py:method:: EvoHub.screen.clear()
                EvoHub.screen.print(*values, sep=" ")
                EvoHub.screen.draw_text(x, y, text)
+               EvoHub.screen.draw_pixel(x, y)
+               EvoHub.screen.draw_line(x1, y1, x2, y2)
+               EvoHub.screen.draw_box(x1, y1, x2, y2, fill=False)
+               EvoHub.screen.draw_circle(x, y, r, fill=False)
 
-   The OLED display.
+   The OLED display, 128 by 64 pixels.
 
 .. py:method:: EvoHub.name()
                EvoHub.firmware_version()
