@@ -71,6 +71,19 @@ Check your own motor ports and directions with a short test first.
 
    Power mode, -4095 to 4095 for each motor.
 
+.. py:method:: EvoMotorPair.moveDegrees(left_speed, right_speed, degrees, stopBehavior=Stop.BRAKE)
+               EvoMotorPair.runDegrees(left_speed, right_speed, degrees, stopBehavior=Stop.BRAKE)
+
+   Turn the motors by ``degrees``, the average of the two, at speeds in deg/s.
+   The signs of the speeds give the directions. A stalled wheel raises an error
+   on the V4.0.
+
+.. py:method:: EvoMotorPair.moveTime(left_speed, right_speed, time_ms, slowdown_ms=200, stopBehavior=Stop.BRAKE)
+
+   Run the motors for ``time_ms``, slowing down during the last ``slowdown_ms``.
+
+These two do not need the wheel diameter or axle track.
+
 .. py:method:: EvoMotorPair.stop()
                EvoMotorPair.coast()
                EvoMotorPair.brake()
@@ -116,7 +129,7 @@ Check your own motor ports and directions with a short test first.
 On the EVOX1P and EVOX1E, ``straight()`` and ``turn()`` now take **mm and
 degrees**. Before, they took a motor power and encoder degrees. The wheel
 diameter and axle track must be set first. Older methods such as
-``moveDegrees()`` and ``moveTime()`` still work on those boards. The unchanged
+``moveDegrees()`` and ``moveTime()`` work on every board. The unchanged
 native class is also available as ``_evo.EvoMotorPair``.
 
 Speeds and accuracy have not yet been checked on real hardware with this
