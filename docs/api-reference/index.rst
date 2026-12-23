@@ -26,10 +26,10 @@ speed-controlled version.
    EvoHub
    EvoSensors
    parameters
+   motor_controller
 
 On the EvolutionX1E V4.0 the motors run on an RP2354B motor controller and need
-its firmware 1.3 or newer. Install it once with the
-``EmbeddedSpiFirmwareUpdate`` example of the EVO-arduino library.
+its firmware 1.3 or newer. See :doc:`motor_controller` to check and install it.
 
 The ``evo`` package: system functions and constants
 ---------------------------------------------------
