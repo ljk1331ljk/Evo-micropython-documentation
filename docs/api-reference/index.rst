@@ -3,7 +3,7 @@
 Evo API reference
 =================
 
-The ``EVOX1P``, ``EVOX1E`` and ``EVOX1EV2`` (EvolutionX1E V4.0) firmware builds
+The ``EVOX1P``, ``EVOX1E`` and ``EVOX1EV2`` firmware builds
 are ESP32-S3 MicroPython builds with these Evo-specific layers:
 
 * the ``evo`` package, with Pybricks-style names;
@@ -28,7 +28,7 @@ speed-controlled version.
    parameters
    motor_controller
 
-On the EvolutionX1E V4.0 the motors run on an RP2354B motor controller and need
+On the EvoX1EV2 the motors run on an RP2354B motor controller and need
 its firmware 1.3 or newer. See :doc:`motor_controller` to check and install it.
 
 The ``evo`` package: system functions and constants
@@ -79,7 +79,7 @@ Motor ports:
           M5
           M6
 
-``M5`` and ``M6`` exist on the EvolutionX1E V4.0 only.
+``M5`` and ``M6`` exist on the EvoX1EV2 only.
 
 Motor type constants:
 
@@ -112,7 +112,7 @@ Motor classes
 ~~~~~~~~~~~~~
 
 See :doc:`EvoMotor` and :doc:`EvoMotorPair`. ``EvoLineTrace`` and
-``EvoMecanum`` are not yet available on the EvolutionX1E V4.0.
+``EvoMecanum`` are not yet available on the EvoX1EV2.
 
 .. class:: EvoMecanum(frontLeft, frontRight, rearLeft, rearRight)
 
@@ -595,7 +595,7 @@ it with::
 Common constants
 ~~~~~~~~~~~~~~~~
 
-``EVOX1P`` and ``EVOX1E`` provide (see below for the V4.0):
+``EVOX1P`` and ``EVOX1E`` provide (see below for the EvoX1EV2):
 
 .. data:: M1
           M2
