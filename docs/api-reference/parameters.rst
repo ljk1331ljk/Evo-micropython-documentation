@@ -30,7 +30,8 @@ Parameters and Tools
 
 .. py:function:: evo.wait(ms)
 
-   Wait for ``ms`` milliseconds.
+   Wait for ``ms`` milliseconds. Inside :py:func:`run_task`, ``await`` it: see
+   :doc:`multitasking`.
 
 .. py:class:: evo.StopWatch()
 

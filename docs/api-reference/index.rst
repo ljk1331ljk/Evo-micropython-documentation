@@ -24,6 +24,7 @@ speed-controlled version.
    EvoMotor
    EvoMotorPair
    EvoHub
+   multitasking
    EvoSensors
    parameters
    motor_controller
