@@ -25,6 +25,9 @@ speed-controlled version.
    EvoMotorPair
    EvoHub
    multitasking
+   programs
+   libraries
+   virtual_controller
    EvoSensors
    parameters
    motor_controller
@@ -112,8 +115,8 @@ Acceleration profile constants:
 Motor classes
 ~~~~~~~~~~~~~
 
-See :doc:`EvoMotor` and :doc:`EvoMotorPair`. ``EvoLineTrace`` and
-``EvoMecanum`` are not yet available on the EvoX1EV2.
+See :doc:`EvoMotor` and :doc:`EvoMotorPair`. On the EvoX1EV2, ``EvoLineTrace``
+and ``EvoMecanum`` are separate :doc:`libraries <libraries>`.
 
 .. class:: EvoMecanum(frontLeft, frontRight, rearLeft, rearRight)
 

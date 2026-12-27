@@ -31,6 +31,22 @@ MicroPython ``EvoHub``
    ``durations`` is a list of on and off times in ms, and ``animate()`` shows
    each color for ``interval`` ms. They use ``Timer(1)``.
 
+.. py:function:: evo.setRGB(red, green, blue)
+                 evo.setRGB(number, red, green, blue)
+
+   Set the lights by red, green and blue, each 0 to 255: all of them, or only
+   light ``number``, counting from 1. The same as ``evo.setRGB()`` in the Arduino
+   library.
+
+   .. code-block:: python
+
+      setRGB(1, 255, 0, 0)    # light 1 red, the others unchanged
+      setRGB(0, 0, 40)        # all dim blue
+
+.. py:function:: evo.getRGBCount()
+
+   How many lights the board has.
+
 .. py:method:: EvoHub.speaker.beep(frequency=500, duration=100)
 
 .. py:method:: EvoHub.buttons.pressed()
@@ -55,10 +71,4 @@ MicroPython ``EvoHub``
 .. py:method:: EvoHub.name()
                EvoHub.firmware_version()
 
-Program menu
-------------
-
-On the EVOX1P and EvoX1EV2, with an OLED connected, the board starts with a menu
-of the programs in ``/programs``. The left and right buttons choose one and the
-centre button runs it. A ``main.py`` in the root folder does not run on these two
-boards.
+For the menu that runs programs, see :doc:`programs`.
