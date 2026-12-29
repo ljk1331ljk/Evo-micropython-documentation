@@ -104,15 +104,15 @@ After `set_robot(wheel_diameter, axle_track, trim=0)` (or giving the size to the
 
 | Method | What it does |
 |---|---|
-| `straight(distance, then=Stop.HOLD, wait=True)` | mm |
-| `turn(angle, then=Stop.HOLD, wait=True, absolute=False)` | Turns in place |
-| `arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True)` | Give one of `angle`, `distance`; positive radius curves right |
-| `arc_distance(radius, distance, then=Stop.HOLD, wait=True)` | |
-| `drive(speed, turn_rate)` | Keeps driving; mm/s, deg/s |
+| `straight(distance, then=Stop.HOLD, wait=True, reset_gyro=False)` | mm |
+| `turn(angle, then=Stop.HOLD, wait=True, absolute=False, reset_gyro=False)` | Turns in place |
+| `arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True, reset_gyro=False)` | Give one of `angle`, `distance`; positive radius curves right |
+| `arc_distance(radius, distance, then=Stop.HOLD, wait=True, reset_gyro=False)` | |
+| `drive(speed, turn_rate, reset_gyro=False)` | Keeps driving; mm/s, deg/s |
 | `distance()`, `angle()`, `state()` | `state()` is (distance, speed, angle, turn_rate) |
 | `reset(distance=0, angle=0)` | |
 | `done()`, `stalled()` | |
-| `use_gyro(imu)`, `use_gyro(False)` | Keep the robot still when turning it on |
+| `use_gyro(imu)`, `use_gyro(False)` | Keep the robot still when turning it on. Moves then keep one target heading, so errors do not add up; `reset_gyro=True` makes the present heading 0 |
 
 **`settings` differs by board.**
 
