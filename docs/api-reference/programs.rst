@@ -41,11 +41,6 @@ oldest text.
 Deleting programs
 -----------------
 
-.. note::
-
-   Deleting is newer than the v2.0.0-beta.1 release. It is in the
-   `test builds <https://ljk1331ljk.github.io/EVO-micropython/test/>`_.
-
 On the EvoX1P and EvoX1EV2, select a program in the menu, hold the centre button
 for 1.5 s, choose **Yes, delete** with the left or right button and press the
 centre button. **No** is selected to begin with. A short press still runs the

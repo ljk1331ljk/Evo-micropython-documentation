@@ -7,13 +7,6 @@ not part of the firmware: get
 `EvoVirtualController.py <https://github.com/ljk1331ljk/EVO-micropython/blob/master/ports/esp32/libraries/EvoVirtualController.py>`_
 and upload it beside the program.
 
-.. note::
-
-   This is newer than the v2.0.0-beta.1 release. Through the program menu the
-   values only arrive with a
-   `test build <https://ljk1331ljk.github.io/EVO-micropython/test/>`_; on older
-   firmware the import works and no values arrive.
-
 .. code-block:: python
 
    from evo import *
