@@ -206,13 +206,13 @@ Plain pins (buttons wired to a port): `is_pressed(pin)`, `is_released(pin)`, `is
 | Class | Methods |
 |---|---|
 | `EvoColorSensor(port)` | `color()` → Color, `hsv()` → Color, `rgb()` → (r, g, b) 0..255, `light()` 0..255, `reflection_range(black, white)`, `reflection()` 0..100, `detectable_colors(colors=None)`; also `getRawRed/Green/Blue/Clear()` |
-| `EvoUltrasonicSensor(port)` | `distance()` mm |
+| `EvoTOF(port)` | `distance()` mm |
 | `EvoLineSensor(port)` | `read(index)` with index **0..7**, `read_all()` → 8 values |
 | `EvoIMU(port)` | `heading()` degrees, clockwise, does not wrap; `reset_heading(angle=0)`; `ready()`; `tilt()` → (pitch, roll); `angular_velocity()`; `acceleration()`; `stationary()` |
 
 ```python
 color = EvoColorSensor(Port.I2C1)
-distance = EvoUltrasonicSensor(Port.I2C2)
+distance = EvoTOF(Port.I2C2)
 line = EvoLineSensor(Port.I2C3)
 imu = EvoIMU(Port.I2C4)
 if color.color() == Color.RED and distance.distance() < 100:
@@ -243,7 +243,7 @@ It fails on V2 and X1P.
 
 ## 8. Servos
 
-`Servo(port)`: `angle(a)` moves, `angle()` returns the last angle set. Or `from EvoServo import *` and
+`EvoServo(port)`: `angle(a)` moves, `angle()` returns the last angle set. Or `from EvoServo import *` and
 `EvoServo(port, type)` with `SG90, GEEK_SERVO_360_GREY, GEEK_SERVO_360_ORANGE, GEEK_SERVO_CONTINUOUS, DEFAULT`:
 `write(value)`, `setPulse(min_us, max_us)`, `setRange(min, max)`, `getPulse()`, `getRange()`, `deinit()`.
 
@@ -251,7 +251,7 @@ Ports: V2 `SERVO1`..`SERVO4`, `GPIO1`..`GPIO4`; X1E `SERVO1`..`SERVO8`, `GPIO1`.
 X1P `SERVO1`..`SERVO4`, `GPIO1A`, `GPIO1B`, `GPIO2A`, `GPIO2B` (all from `pins`).
 
 ```python
-arm = Servo(Port.SERVO1)
+arm = EvoServo(Port.SERVO1)
 arm.angle(90)
 ```
 
@@ -325,9 +325,9 @@ Pair: every name in the "X1E and X1P only" list in section 3. Also `EvoMecanum` 
 | Pair constructor, `movePower`, `moveDegrees`, `moveTime`, `brake/coast/hold`, `setStopBehavior`, `resetAngle` | Keep |
 | Pair start/end speed, acceleration, profile, sync PID | Hide on V2 (not there). X1E/X1P: keep. V2 uses `settings()` |
 | Mecanum | Keep on X1E/X1P, hidden on V2 |
-| `EvoServo` | Keep (`Servo` for angle only). Limit ports per board |
+| `EvoServo` | Keep (`angle()` for angle only). Limit ports per board |
 | `EvoPWMDriver` | Keep |
-| Color, TOF, IMU, line leader | Change to `EvoColorSensor`, `EvoUltrasonicSensor`, `EvoIMU`, `EvoLineSensor`; keep raw and Euler blocks on the drivers. Line positions are 0..7: check the generated code subtracts 1 from 1..8 |
+| Color, TOF, IMU, line leader | Change to `EvoColorSensor`, `EvoTOF`, `EvoIMU`, `EvoLineSensor`; keep raw and Euler blocks on the drivers. Line positions are 0..7: check the generated code subtracts 1 from 1..8 |
 | `EvoTriButton` | Keep |
 | `EV3TouchSensor` | Keep on X1E, hide elsewhere |
 | HuskyLens | Keep |

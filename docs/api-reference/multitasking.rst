@@ -84,7 +84,7 @@ What you can await
 * ``hub.speaker.beep()``
 * ``EvoColorSensor``: ``hsv()``, ``rgb()``, ``color()``, ``light()`` and
   ``reflection()``
-* ``EvoUltrasonicSensor.distance()``
+* ``EvoTOF.distance()``
 * ``EvoLineSensor``: ``read()`` and ``read_all()``
 
 Outside ``run_task()`` these calls work without ``await``, as before, so older

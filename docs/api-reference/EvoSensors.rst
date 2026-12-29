@@ -4,15 +4,15 @@ Pybricks-style Sensors and Servo
 These classes are part of the ``evo`` package. Each one wraps a driver from
 this reference, and the driver's own methods can still be called on it.
 
-The older names ``ColorSensor``, ``UltrasonicSensor``, ``LineSensor`` and
-``IMU`` still work, so existing programs do not need to change. After
-``from evo import *``, ``EvoColorSensor`` and ``EvoIMU`` are these classes, not
-the drivers of the same name; the drivers' methods work on them all the same.
+The older names ``ColorSensor``, ``UltrasonicSensor``, ``LineSensor``,
+``IMU`` and ``Servo`` still work, so existing programs do not need to change. After
+``from evo import *``, ``EvoColorSensor``, ``EvoIMU``,
+``EvoTOF`` and ``EvoServo`` are these classes, not the drivers of the same name; the drivers' methods work on them all the same.
 
-``Servo``
----------
+``EvoServo``
+------------
 
-.. py:class:: evo.Servo(port)
+.. py:class:: evo.EvoServo(port)
 
    ``port`` is ``Port.SERVO1`` and so on.
 
@@ -44,10 +44,10 @@ the drivers of the same name; the drivers' methods work on them all the same.
 
    .. py:method:: reflection()
 
-``EvoUltrasonicSensor``
------------------------
+``EvoTOF``
+----------
 
-.. py:class:: evo.EvoUltrasonicSensor(port)
+.. py:class:: evo.EvoTOF(port)
 
    The Evo time-of-flight distance sensor.
 
