@@ -72,7 +72,7 @@ Two color sensors, one on each side of the line.
    right = EvoMotor(Port.M1, type=EVOMotor200)
    robot = EvoMotorPair(left, right, wheel_diameter=64, axle_track=124)
 
-   line = EvoLineTrace(robot, ColorSensor(Port.I2C1), ColorSensor(Port.I2C2))
+   line = EvoLineTrace(robot, EvoColorSensor(Port.I2C1), EvoColorSensor(Port.I2C2))
    # raw readings: left black, left white, right black, right white
    line.calibrateColorSensor(100, 800, 100, 800)
    line.setPIDParameters(2, 0, 0.02)

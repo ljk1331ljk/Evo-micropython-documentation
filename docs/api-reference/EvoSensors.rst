@@ -4,10 +4,15 @@ Pybricks-style Sensors and Servo
 These classes are part of the ``evo`` package. Each one wraps a driver from
 this reference, and the driver's own methods can still be called on it.
 
-``Servo``
----------
+The older names ``ColorSensor``, ``UltrasonicSensor``, ``LineSensor``,
+``IMU`` and ``Servo`` still work, so existing programs do not need to change. After
+``from evo import *``, ``EvoColorSensor``, ``EvoIMU``,
+``EvoTOF`` and ``EvoServo`` are these classes, not the drivers of the same name; the drivers' methods work on them all the same.
 
-.. py:class:: evo.Servo(port)
+``EvoServo``
+------------
+
+.. py:class:: evo.EvoServo(port)
 
    ``port`` is ``Port.SERVO1`` and so on.
 
@@ -15,10 +20,10 @@ this reference, and the driver's own methods can still be called on it.
 
       Move to ``angle``, or return the last one when called without it.
 
-``ColorSensor``
----------------
+``EvoColorSensor``
+------------------
 
-.. py:class:: evo.ColorSensor(port)
+.. py:class:: evo.EvoColorSensor(port)
 
    .. py:method:: color()
 
@@ -39,10 +44,10 @@ this reference, and the driver's own methods can still be called on it.
 
    .. py:method:: reflection()
 
-``UltrasonicSensor``
---------------------
+``EvoTOF``
+----------
 
-.. py:class:: evo.UltrasonicSensor(port)
+.. py:class:: evo.EvoTOF(port)
 
    The Evo time-of-flight distance sensor.
 
@@ -50,18 +55,18 @@ this reference, and the driver's own methods can still be called on it.
 
       Distance in mm.
 
-``LineSensor``
---------------
+``EvoLineSensor``
+-----------------
 
-.. py:class:: evo.LineSensor(port)
+.. py:class:: evo.EvoLineSensor(port)
 
    .. py:method:: read(index)
                   read_all()
 
-``IMU``
--------
+``EvoIMU``
+----------
 
-.. py:class:: evo.IMU(port)
+.. py:class:: evo.EvoIMU(port)
 
    BNO055 orientation sensor. The heading is positive clockwise and does not
    wrap at 360. Read it at least once per half turn.

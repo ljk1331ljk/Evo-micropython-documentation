@@ -45,20 +45,20 @@ Check your own motor ports and directions with a short test first.
 
 .. rubric:: Moving
 
-.. py:method:: EvoMotorPair.straight(distance, then=Stop.HOLD, wait=True)
+.. py:method:: EvoMotorPair.straight(distance, then=Stop.HOLD, wait=True, reset_gyro=False)
 
-.. py:method:: EvoMotorPair.turn(angle, then=Stop.HOLD, wait=True, absolute=False)
+.. py:method:: EvoMotorPair.turn(angle, then=Stop.HOLD, wait=True, absolute=False, reset_gyro=False)
 
    Turn in place by ``angle``, or to a heading when ``absolute`` is true.
 
-.. py:method:: EvoMotorPair.arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True)
+.. py:method:: EvoMotorPair.arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True, reset_gyro=False)
 
    Drive along a circle, to the right for a positive ``radius``. Give either
    ``angle`` or ``distance``.
 
-.. py:method:: EvoMotorPair.arc_distance(radius, distance, then=Stop.HOLD, wait=True)
+.. py:method:: EvoMotorPair.arc_distance(radius, distance, then=Stop.HOLD, wait=True, reset_gyro=False)
 
-.. py:method:: EvoMotorPair.drive(speed, turn_rate)
+.. py:method:: EvoMotorPair.drive(speed, turn_rate, reset_gyro=False)
 
    Keep driving until the next command, in mm/s and deg/s.
 
@@ -115,17 +115,40 @@ On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
 
 .. py:method:: EvoMotorPair.use_gyro(gyro)
 
-   ``use_gyro(imu)`` sets an :py:class:`evo.IMU` and turns it on. After that,
+   ``use_gyro(imu)`` sets an :py:class:`evo.EvoIMU` and turns it on. After that,
    ``use_gyro(False)`` and ``use_gyro(True)`` switch it off and on. Keep the
    robot still while it is turned on, with the gyro flat and its top up.
 
    .. code-block:: python
 
-      imu = IMU(Port.I2C1)
+      imu = EvoIMU(Port.I2C1)
       while not imu.ready():
           wait(10)
       robot.use_gyro(imu)
       robot.straight(500)
+
+.. rubric:: Absolute heading
+
+With the gyro on, the robot keeps one target heading for all its moves, so
+errors do not add up. ``turn()`` and ``arc()`` add their angle to it, and
+``straight()`` holds it. After ``turn(90)`` and ``turn(90)`` the robot faces 180
+degrees from where it started, even if it was bumped on the way. Turning the
+robot by hand does not reset the target: the next move turns it back.
+
+``reset_gyro=True`` on a move makes the heading measured at that moment 0, for
+``angle()`` and the target, then moves. It does nothing without the gyro, and
+does not reset ``distance()``.
+
+The next move also starts from the measured heading after:
+
+* ``reset()``,
+* a move with the gyro off, ``move()``, ``moveSpeed()``, ``movePower()``, or a
+  command to one of the motors on its own,
+* a turn or arc that was stopped or stalled before its end,
+* ``drive()`` with a turn rate.
+
+On the EVOX1P and EVOX1E, ``arc()`` and ``drive()`` are not steered by the gyro,
+and ``moveDegrees()`` and ``moveTime()`` also start afresh.
 
 .. rubric:: Upgrading older programs
 

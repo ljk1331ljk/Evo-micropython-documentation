@@ -82,10 +82,10 @@ What you can await
 * ``EvoMotorPair``: ``straight()``, ``turn()``, ``arc()``, ``arc_distance()``,
   ``moveDegrees()``, ``runDegrees()`` and ``moveTime()`` (EvoX1EV2)
 * ``hub.speaker.beep()``
-* ``ColorSensor``: ``hsv()``, ``rgb()``, ``color()``, ``light()`` and
+* ``EvoColorSensor``: ``hsv()``, ``rgb()``, ``color()``, ``light()`` and
   ``reflection()``
-* ``UltrasonicSensor.distance()``
-* ``LineSensor``: ``read()`` and ``read_all()``
+* ``EvoTOF.distance()``
+* ``EvoLineSensor``: ``read()`` and ``read_all()``
 
 Outside ``run_task()`` these calls work without ``await``, as before, so older
 programs do not change.

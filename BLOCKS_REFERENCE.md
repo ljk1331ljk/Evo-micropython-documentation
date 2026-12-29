@@ -104,15 +104,15 @@ After `set_robot(wheel_diameter, axle_track, trim=0)` (or giving the size to the
 
 | Method | What it does |
 |---|---|
-| `straight(distance, then=Stop.HOLD, wait=True)` | mm |
-| `turn(angle, then=Stop.HOLD, wait=True, absolute=False)` | Turns in place |
-| `arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True)` | Give one of `angle`, `distance`; positive radius curves right |
-| `arc_distance(radius, distance, then=Stop.HOLD, wait=True)` | |
-| `drive(speed, turn_rate)` | Keeps driving; mm/s, deg/s |
+| `straight(distance, then=Stop.HOLD, wait=True, reset_gyro=False)` | mm |
+| `turn(angle, then=Stop.HOLD, wait=True, absolute=False, reset_gyro=False)` | Turns in place |
+| `arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True, reset_gyro=False)` | Give one of `angle`, `distance`; positive radius curves right |
+| `arc_distance(radius, distance, then=Stop.HOLD, wait=True, reset_gyro=False)` | |
+| `drive(speed, turn_rate, reset_gyro=False)` | Keeps driving; mm/s, deg/s |
 | `distance()`, `angle()`, `state()` | `state()` is (distance, speed, angle, turn_rate) |
 | `reset(distance=0, angle=0)` | |
 | `done()`, `stalled()` | |
-| `use_gyro(imu)`, `use_gyro(False)` | Keep the robot still when turning it on |
+| `use_gyro(imu)`, `use_gyro(False)` | Keep the robot still when turning it on. Moves then keep one target heading, so errors do not add up; `reset_gyro=True` makes the present heading 0 |
 
 **`settings` differs by board.**
 
@@ -168,7 +168,7 @@ drive.brake()
 
 ```python
 robot = EvoMotorPair(EvoMotor(M1, type=EVOMotor300), EvoMotor(M2, type=EVOMotor300))
-tracer = EvoLineTrace(robot, ColorSensor(Port.I2C1), ColorSensor(Port.I2C2))
+tracer = EvoLineTrace(robot, EvoColorSensor(Port.I2C1), EvoColorSensor(Port.I2C2))
 tracer.doubleLineFollowDegrees(1500, 720, True)
 ```
 
@@ -205,16 +205,16 @@ Plain pins (buttons wired to a port): `is_pressed(pin)`, `is_released(pin)`, `is
 
 | Class | Methods |
 |---|---|
-| `ColorSensor(port)` | `color()` → Color, `hsv()` → Color, `rgb()` → (r, g, b) 0..255, `light()` 0..255, `reflection_range(black, white)`, `reflection()` 0..100, `detectable_colors(colors=None)`; also `getRawRed/Green/Blue/Clear()` |
-| `UltrasonicSensor(port)` | `distance()` mm |
-| `LineSensor(port)` | `read(index)` with index **0..7**, `read_all()` → 8 values |
-| `IMU(port)` | `heading()` degrees, clockwise, does not wrap; `reset_heading(angle=0)`; `ready()`; `tilt()` → (pitch, roll); `angular_velocity()`; `acceleration()`; `stationary()` |
+| `EvoColorSensor(port)` | `color()` → Color, `hsv()` → Color, `rgb()` → (r, g, b) 0..255, `light()` 0..255, `reflection_range(black, white)`, `reflection()` 0..100, `detectable_colors(colors=None)`; also `getRawRed/Green/Blue/Clear()` |
+| `EvoTOF(port)` | `distance()` mm |
+| `EvoLineSensor(port)` | `read(index)` with index **0..7**, `read_all()` → 8 values |
+| `EvoIMU(port)` | `heading()` degrees, clockwise, does not wrap; `reset_heading(angle=0)`; `ready()`; `tilt()` → (pitch, roll); `angular_velocity()`; `acceleration()`; `stationary()` |
 
 ```python
-color = ColorSensor(Port.I2C1)
-distance = UltrasonicSensor(Port.I2C2)
-line = LineSensor(Port.I2C3)
-imu = IMU(Port.I2C4)
+color = EvoColorSensor(Port.I2C1)
+distance = EvoTOF(Port.I2C2)
+line = EvoLineSensor(Port.I2C3)
+imu = EvoIMU(Port.I2C4)
 if color.color() == Color.RED and distance.distance() < 100:
     print(line.read(0), imu.heading())
 ```
@@ -243,7 +243,7 @@ It fails on V2 and X1P.
 
 ## 8. Servos
 
-`Servo(port)`: `angle(a)` moves, `angle()` returns the last angle set. Or `from EvoServo import *` and
+`EvoServo(port)`: `angle(a)` moves, `angle()` returns the last angle set. Or `from EvoServo import *` and
 `EvoServo(port, type)` with `SG90, GEEK_SERVO_360_GREY, GEEK_SERVO_360_ORANGE, GEEK_SERVO_CONTINUOUS, DEFAULT`:
 `write(value)`, `setPulse(min_us, max_us)`, `setRange(min, max)`, `getPulse()`, `getRange()`, `deinit()`.
 
@@ -251,7 +251,7 @@ Ports: V2 `SERVO1`..`SERVO4`, `GPIO1`..`GPIO4`; X1E `SERVO1`..`SERVO8`, `GPIO1`.
 X1P `SERVO1`..`SERVO4`, `GPIO1A`, `GPIO1B`, `GPIO2A`, `GPIO2B` (all from `pins`).
 
 ```python
-arm = Servo(Port.SERVO1)
+arm = EvoServo(Port.SERVO1)
 arm.angle(90)
 ```
 
@@ -325,9 +325,9 @@ Pair: every name in the "X1E and X1P only" list in section 3. Also `EvoMecanum` 
 | Pair constructor, `movePower`, `moveDegrees`, `moveTime`, `brake/coast/hold`, `setStopBehavior`, `resetAngle` | Keep |
 | Pair start/end speed, acceleration, profile, sync PID | Hide on V2 (not there). X1E/X1P: keep. V2 uses `settings()` |
 | Mecanum | Keep on X1E/X1P, hidden on V2 |
-| `EvoServo` | Keep (`Servo` for angle only). Limit ports per board |
+| `EvoServo` | Keep (`angle()` for angle only). Limit ports per board |
 | `EvoPWMDriver` | Keep |
-| Color, TOF, IMU, line leader | Change to `ColorSensor`, `UltrasonicSensor`, `IMU`, `LineSensor`; keep raw and Euler blocks on the drivers. Line positions are 0..7: check the generated code subtracts 1 from 1..8 |
+| Color, TOF, IMU, line leader | Change to `EvoColorSensor`, `EvoTOF`, `EvoIMU`, `EvoLineSensor`; keep raw and Euler blocks on the drivers. Line positions are 0..7: check the generated code subtracts 1 from 1..8 |
 | `EvoTriButton` | Keep |
 | `EV3TouchSensor` | Keep on X1E, hide elsewhere |
 | HuskyLens | Keep |
