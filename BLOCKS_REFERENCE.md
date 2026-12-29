@@ -168,7 +168,7 @@ drive.brake()
 
 ```python
 robot = EvoMotorPair(EvoMotor(M1, type=EVOMotor300), EvoMotor(M2, type=EVOMotor300))
-tracer = EvoLineTrace(robot, ColorSensor(Port.I2C1), ColorSensor(Port.I2C2))
+tracer = EvoLineTrace(robot, EvoColorSensor(Port.I2C1), EvoColorSensor(Port.I2C2))
 tracer.doubleLineFollowDegrees(1500, 720, True)
 ```
 
@@ -205,16 +205,16 @@ Plain pins (buttons wired to a port): `is_pressed(pin)`, `is_released(pin)`, `is
 
 | Class | Methods |
 |---|---|
-| `ColorSensor(port)` | `color()` → Color, `hsv()` → Color, `rgb()` → (r, g, b) 0..255, `light()` 0..255, `reflection_range(black, white)`, `reflection()` 0..100, `detectable_colors(colors=None)`; also `getRawRed/Green/Blue/Clear()` |
-| `UltrasonicSensor(port)` | `distance()` mm |
-| `LineSensor(port)` | `read(index)` with index **0..7**, `read_all()` → 8 values |
-| `IMU(port)` | `heading()` degrees, clockwise, does not wrap; `reset_heading(angle=0)`; `ready()`; `tilt()` → (pitch, roll); `angular_velocity()`; `acceleration()`; `stationary()` |
+| `EvoColorSensor(port)` | `color()` → Color, `hsv()` → Color, `rgb()` → (r, g, b) 0..255, `light()` 0..255, `reflection_range(black, white)`, `reflection()` 0..100, `detectable_colors(colors=None)`; also `getRawRed/Green/Blue/Clear()` |
+| `EvoUltrasonicSensor(port)` | `distance()` mm |
+| `EvoLineSensor(port)` | `read(index)` with index **0..7**, `read_all()` → 8 values |
+| `EvoIMU(port)` | `heading()` degrees, clockwise, does not wrap; `reset_heading(angle=0)`; `ready()`; `tilt()` → (pitch, roll); `angular_velocity()`; `acceleration()`; `stationary()` |
 
 ```python
-color = ColorSensor(Port.I2C1)
-distance = UltrasonicSensor(Port.I2C2)
-line = LineSensor(Port.I2C3)
-imu = IMU(Port.I2C4)
+color = EvoColorSensor(Port.I2C1)
+distance = EvoUltrasonicSensor(Port.I2C2)
+line = EvoLineSensor(Port.I2C3)
+imu = EvoIMU(Port.I2C4)
 if color.color() == Color.RED and distance.distance() < 100:
     print(line.read(0), imu.heading())
 ```
@@ -327,7 +327,7 @@ Pair: every name in the "X1E and X1P only" list in section 3. Also `EvoMecanum` 
 | Mecanum | Keep on X1E/X1P, hidden on V2 |
 | `EvoServo` | Keep (`Servo` for angle only). Limit ports per board |
 | `EvoPWMDriver` | Keep |
-| Color, TOF, IMU, line leader | Change to `ColorSensor`, `UltrasonicSensor`, `IMU`, `LineSensor`; keep raw and Euler blocks on the drivers. Line positions are 0..7: check the generated code subtracts 1 from 1..8 |
+| Color, TOF, IMU, line leader | Change to `EvoColorSensor`, `EvoUltrasonicSensor`, `EvoIMU`, `EvoLineSensor`; keep raw and Euler blocks on the drivers. Line positions are 0..7: check the generated code subtracts 1 from 1..8 |
 | `EvoTriButton` | Keep |
 | `EV3TouchSensor` | Keep on X1E, hide elsewhere |
 | HuskyLens | Keep |

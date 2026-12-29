@@ -115,13 +115,13 @@ On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
 
 .. py:method:: EvoMotorPair.use_gyro(gyro)
 
-   ``use_gyro(imu)`` sets an :py:class:`evo.IMU` and turns it on. After that,
+   ``use_gyro(imu)`` sets an :py:class:`evo.EvoIMU` and turns it on. After that,
    ``use_gyro(False)`` and ``use_gyro(True)`` switch it off and on. Keep the
    robot still while it is turned on, with the gyro flat and its top up.
 
    .. code-block:: python
 
-      imu = IMU(Port.I2C1)
+      imu = EvoIMU(Port.I2C1)
       while not imu.ready():
           wait(10)
       robot.use_gyro(imu)
