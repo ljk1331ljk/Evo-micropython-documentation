@@ -129,12 +129,12 @@ On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
 
 .. rubric:: Gyro errors
 
-**EvoX1EV2.** A gyro problem does not stop the robot or the program. The move
-carries on with the wheel encoders, and :py:meth:`gyro_error` says why.
+**EvoX1EV2.** A gyro problem does not stop the robot or the program, and
+:py:meth:`gyro_error` says what happened.
 
 .. py:method:: EvoMotorPair.gyro_error()
 
-   ``None``, or why the gyro was not used for the latest move. With
+   ``None``, or what was wrong with the gyro in the latest move. With
    ``wait=False`` it can be read while the robot moves.
 
 .. code-block:: python
@@ -142,12 +142,14 @@ carries on with the wheel encoders, and :py:meth:`gyro_error` says why.
    robot.straight(500)
    if robot.gyro_error():
        print(robot.gyro_error())
-       # for example: slow down, or finish using the line sensor
+       # for example: finish using the line sensor
 
-* ``"the gyro does not answer"``: the next move tries the gyro again.
-* ``"the gyro and the wheels disagree: ..."``: the wheels are used until
-  ``use_gyro(False)`` and ``use_gyro(imu)`` are called. Keep the robot still
-  for that; its present heading is then the new target.
+* ``"the gyro does not answer"``: the wheel encoders finish the move. The next
+  move tries the gyro again.
+* ``"the gyro and the wheels disagree: ..."``: a large error, for example from a
+  knock. The gyro is still used and the robot tries to make up for it. If the
+  gyro itself is wrong (upside down or stuck), the robot can spin for a few
+  seconds before the move ends.
 
 .. rubric:: Absolute heading
 
