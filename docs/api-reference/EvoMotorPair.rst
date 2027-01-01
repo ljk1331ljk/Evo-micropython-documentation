@@ -127,6 +127,30 @@ On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
       robot.use_gyro(imu)
       robot.straight(500)
 
+.. rubric:: Gyro errors
+
+**EvoX1EV2.** A gyro problem does not stop the robot or the program, and
+:py:meth:`gyro_error` says what happened.
+
+.. py:method:: EvoMotorPair.gyro_error()
+
+   ``None``, or what was wrong with the gyro in the latest move. With
+   ``wait=False`` it can be read while the robot moves.
+
+.. code-block:: python
+
+   robot.straight(500)
+   if robot.gyro_error():
+       print(robot.gyro_error())
+       # for example: finish using the line sensor
+
+* ``"the gyro does not answer"``: the wheel encoders finish the move. The next
+  move tries the gyro again.
+* ``"the gyro and the wheels disagree: ..."``: a large error, for example from a
+  knock. The gyro is still used and the robot tries to make up for it. If the
+  gyro itself is wrong (upside down or stuck), the robot can spin for a few
+  seconds before the move ends.
+
 .. rubric:: Absolute heading
 
 With the gyro on, the robot keeps one target heading for all its moves, so
