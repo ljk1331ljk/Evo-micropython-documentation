@@ -109,6 +109,7 @@ After `set_robot(wheel_diameter, axle_track, trim=0)` (or giving the size to the
 | `arc(radius, angle=None, distance=None, then=Stop.HOLD, wait=True, reset_gyro=False)` | Give one of `angle`, `distance`; positive radius curves right |
 | `arc_distance(radius, distance, then=Stop.HOLD, wait=True, reset_gyro=False)` | |
 | `drive(speed, turn_rate, reset_gyro=False)` | Keeps driving; mm/s, deg/s |
+| `gyro_error()` | None, or why the gyro was not used for the latest move. Gyro errors do not stop moves (EvoX1EV2) |
 | `distance()`, `angle()`, `state()` | `state()` is (distance, speed, angle, turn_rate) |
 | `reset(distance=0, angle=0)` | |
 | `done()`, `stalled()` | |
