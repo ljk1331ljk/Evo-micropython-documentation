@@ -94,6 +94,30 @@ On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
 
 ``wait=False`` works on the EvoX1EV2 only.
 
+.. rubric:: PID gains
+
+These keep the two wheels in step, which holds a straight line and shapes turns
+and arcs.
+
+.. py:method:: EvoMotorPair.getSyncPID()
+
+   Return ``(kp, ki, kd)``.
+
+.. py:method:: EvoMotorPair.setSyncPID(kp, ki, kd)
+
+   Overwrite the gains. It also works while the robot moves.
+
+A new ``EvoMotorPair`` starts with the default gains: ``(28, 200, 2.24)`` on the
+EvoX1EV2 and ``(70, 5, 800)`` on the EVOX1P and EVOX1E. The EvoX1EV2 takes
+decimals from 0 to 10000. The other boards take whole numbers on a different
+scale, so do not copy gains between them. A change lasts until the program ends.
+
+.. code-block:: python
+
+   print(robot.getSyncPID())   # (28.0, 200.0, 2.24) on the EvoX1EV2
+   robot.setSyncPID(35, 200, 2.24)
+   robot.straight(500)
+
 .. rubric:: Measuring
 
 .. py:method:: EvoMotorPair.distance()
