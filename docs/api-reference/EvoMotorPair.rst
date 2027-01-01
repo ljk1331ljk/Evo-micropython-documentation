@@ -94,6 +94,84 @@ On the EvoX1EV2, ``stop(then)``, ``coast()``, ``brake()``, ``hold()``,
 
 ``wait=False`` works on the EvoX1EV2 only.
 
+.. rubric:: PID gains
+
+A PID keeps the two wheels in step. It holds a straight line and shapes turns
+and arcs. It does not set the speed or where a move stops.
+
+.. py:method:: EvoMotorPair.getSyncPID()
+
+   Return the gains as ``(kp, ki, kd)``.
+
+.. py:method:: EvoMotorPair.setSyncPID(kp, ki, kd)
+
+   Overwrite all three gains. It also works while the robot moves. The gains
+   last until the program ends.
+
+A new ``EvoMotorPair`` starts with the default gains.
+
+.. list-table:: EvoX1EV2
+   :header-rows: 1
+
+   * - Gain
+     - What it does
+     - Unit
+     - Default
+   * - ``kp``
+     - Corrects the present error. Too low lets the robot wander, too high makes
+       it wiggle.
+     - 1/s (mm/s of correction for each mm of error)
+     - 28
+   * - ``ki``
+     - Corrects an error that stays, such as one wheel dragging. Too high makes
+       the robot swing slowly from side to side.
+     - 1/s² (mm/s for each mm of error held for 1 s)
+     - 200
+   * - ``kd``
+     - Damps the correction by reacting to how fast the error changes. Too high
+       makes the motors jittery.
+     - none (mm/s for each mm/s of change)
+     - 2.24
+
+The error is half the difference between the distances of the two wheels, in
+mm. With the gyro on, the gyro corrects this error and the same gains apply.
+Each gain may be a decimal from 0 to 10000. The PID runs 100 times a second.
+``move()`` and ``moveSpeed()`` run each motor on its own and do not use it.
+
+.. list-table:: EVOX1P and EVOX1E
+   :header-rows: 1
+
+   * - Gain
+     - What it does
+     - Unit
+     - Default
+   * - ``kp``
+     - Corrects the present difference between the wheels.
+     - motor power for each degree
+     - 70
+   * - ``ki``
+     - Corrects a difference that stays.
+     - motor power for each degree, added up over recent control loops
+     - 5
+   * - ``kd``
+     - Reacts to how fast the difference changes.
+     - motor power for each degree of change in one control loop
+     - 800
+
+The difference is in degrees of motor rotation, and motor power is -4095 to
+4095. The gains are whole numbers. With the gyro on, ``straight()`` steers with
+the gyro's own gains (``setIMUPID()``) instead of these, and a gyro turn does
+not use ``ki``.
+
+The two tables are on different scales, so do not copy gains between the boards.
+Change one gain at a time, by a small amount, and test with the same move.
+
+.. code-block:: python
+
+   print(robot.getSyncPID())   # (28.0, 200.0, 2.24) on the EvoX1EV2
+   robot.setSyncPID(35, 200, 2.24)
+   robot.straight(500)
+
 .. rubric:: Measuring
 
 .. py:method:: EvoMotorPair.distance()
